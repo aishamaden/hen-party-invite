@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BREAKING: LOCAL BRIDE LOSES HER MIND — Bikini Bottom Bachelorette Bureau</title>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Permanent+Marker&family=Special+Elite&family=Abril+Fatface&family=Caveat:wght@400;700&family=Playfair+Display:ital,wght@0,900;1,700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --yellow:#FFD700; --sponge:#F4C430; --coral:#FF6B6B; --pink:#FF69B4;
+  --hot-pink:#FF1493; --turquoise:#40E0D0; --seafoam:#93E9BE; --teal:#008B8B;
+  --beige:#F5E6C8; --sand:#E8D5A3; --orange:#FF8C00; --deep-teal:#004D5C;
+  --cream:#FFF8DC; --ink:#1a0a00; --aged-paper:#f0e6d0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--aged-paper);font-family:'Special Elite',cursive;overflow-x:hidden}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--deep-teal);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity 0.8s}
+.lbub-wrap{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lbub{position:absolute;bottom:-60px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,0.5),rgba(135,206,235,0.2));border:2px solid rgba(255,255,255,0.35);animation:floatUp linear infinite}
+@keyframes floatUp{to{transform:translateY(-110vh) translateX(15px);opacity:0}}
+.loader-hl{font-family:'UnifrakturMaguntia',cursive;font-size:clamp(1.8rem,7vw,4.5rem);color:var(--yellow);text-shadow:3px 3px 0 var(--coral);text-align:center;padding:0 20px;animation:hpulse 1.5s ease-in-out infinite}
+@keyframes hpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.loader-sub{font-family:'Caveat',cursive;font-size:1.3rem;color:var(--turquoise);margin-top:12px;text-align:center}
+.loader-prog{width:280px;height:18px;background:rgba(0,0,0,0.3);border-radius:10px;margin-top:25px;overflow:hidden;border:2px solid var(--yellow)}
+.loader-bar{height:100%;background:linear-gradient(90deg,var(--hot-pink),var(--yellow),var(--turquoise));width:0%;border-radius:10px;animation:lbar 2.5s ease-in-out forwards}
+@keyframes lbar{to{width:100%}}
+.loader-fish{font-size:2.8rem;margin-top:18px;animation:fishsway 2s ease-in-out infinite}
+@keyframes fishsway{0%,100%{transform:translateX(-8px) rotate(-4deg)}50%{transform:translateX(8px) rotate(4deg)}}
+
+/* ENTRY OVERLAY */
+#entry{position:fixed;inset:0;z-index:9998;background:radial-gradient(ellipse at center,var(--deep-teal) 0%,#001a22 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity 1s ease-out,transform 1.2s ease-out}
+.entry-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.eparticle{position:absolute;bottom:-40px;font-size:1.8rem;opacity:0.7;animation:epartFloat linear infinite}
+@keyframes epartFloat{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.entry-hl{font-family:'UnifrakturMaguntia',cursive;font-size:clamp(2rem,9vw,6rem);color:var(--yellow);text-shadow:0 0 25px rgba(255,215,0,0.5),3px 3px 0 var(--coral);text-align:center;padding:0 20px;animation:epop 0.6s cubic-bezier(0.175,0.885,0.32,1.5)}
+@keyframes epop{from{transform:scale(0.4) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.entry-sub{font-family:'Caveat',cursive;font-size:clamp(0.95rem,2.5vw,1.6rem);color:var(--turquoise);text-align:center;margin:12px 20px}
+.entry-btn{margin-top:28px;font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(1rem,2.5vw,1.4rem);letter-spacing:3px;color:var(--ink);background:linear-gradient(135deg,var(--yellow),var(--orange));border:4px solid var(--ink);padding:16px 44px;cursor:pointer;text-transform:uppercase;border-radius:3px;box-shadow:6px 6px 0 var(--coral),10px 10px 0 rgba(0,0,0,0.25);transition:all 0.15s;animation:ebtnwobble 3s ease-in-out infinite}
+@keyframes ebtnwobble{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+.entry-btn:hover{transform:translate(-3px,-3px) scale(1.05)!important;animation:none;box-shadow:9px 9px 0 var(--coral);background:linear-gradient(135deg,var(--hot-pink),var(--coral));color:white}
+.entry-warn{font-family:'Caveat',cursive;font-size:0.85rem;color:var(--coral);margin-top:12px;text-align:center;opacity:0.85}
+.entry-tape{position:absolute;top:0;left:50%;transform:translateX(-50%);width:110px;height:35px;background:rgba(255,215,0,0.55);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);border-radius:2px}
+
+/* MAIN */
+#main{display:none}
+
+/* FLOATING BUBBLES LAYER */
+#bublayer{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.bub{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,0.65),rgba(135,206,235,0.15));border:1.5px solid rgba(255,255,255,0.45);animation:bubrise linear infinite}
+@keyframes bubrise{0%{transform:translateY(0) translateX(0);opacity:0.75}50%{transform:translateY(-50vh) translateX(12px);opacity:0.45}100%{transform:translateY(-105vh) translateX(-5px);opacity:0}}
+
+/* TICKER */
+.ticker-wrap{position:sticky;top:0;z-index:100;background:var(--coral);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);overflow:hidden;white-space:nowrap;padding:7px 0}
+.ticker-label{display:inline-block;background:var(--ink);color:var(--yellow);font-family:'Oswald',sans-serif;font-weight:700;font-size:0.8rem;letter-spacing:2px;padding:0 10px;margin-right:12px;text-transform:uppercase;vertical-align:middle}
+.ticker-txt{display:inline-block;animation:tickscroll 35s linear infinite;font-family:'Oswald',sans-serif;font-size:0.8rem;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:1px}
+@keyframes tickscroll{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+
+/* HERO */
+#hero{min-height:100vh;position:relative;overflow:hidden;background:var(--aged-paper)}
+.hero-noise{position:absolute;inset:0;opacity:0.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
+.hero-inner{position:relative;z-index:2;padding:20px;max-width:1200px;margin:0 auto}
+.masthead{border-bottom:4px double var(--ink);padding-bottom:10px;margin-bottom:10px;text-align:center;position:relative}
+.masthead-top{display:flex;justify-content:space-between;align-items:center;font-family:'Special Elite',cursive;font-size:0.68rem;color:#555;flex-wrap:wrap;gap:4px}
+.masthead-title{font-family:'UnifrakturMaguntia',cursive;font-size:clamp(1.8rem,8vw,5.5rem);line-height:1;color:var(--ink);text-shadow:3px 3px 0 var(--coral);letter-spacing:-2px}
+.masthead-tag{font-family:'Special Elite',cursive;font-size:clamp(0.55rem,1.4vw,0.9rem);color:#555;font-style:italic;margin-top:4px;letter-spacing:2px}
+.masthead-rule{border:none;border-top:2px solid var(--ink);margin:7px 0}
+.masthead-ed{display:flex;justify-content:space-between;font-family:'Special Elite',cursive;font-size:0.62rem;color:#333}
+.hero-headline{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.2rem,7vw,5.5rem);line-height:0.95;color:var(--ink);text-align:center;text-transform:uppercase;letter-spacing:-1px;margin:14px 0;transform:rotate(-0.5deg)}
+.hero-sub{font-family:'Abril Fatface',serif;font-size:clamp(0.9rem,2.5vw,1.6rem);color:var(--coral);text-align:center;font-style:italic;margin-bottom:18px}
+.breaking-banner{background:linear-gradient(90deg,var(--coral),var(--hot-pink));color:white;font-family:'Oswald',sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:3px;text-align:center;padding:11px;text-transform:uppercase;border:3px solid var(--ink);margin:13px 0;position:relative;overflow:hidden;animation:bflash 2s ease-in-out infinite}
+@keyframes bflash{0%,100%{opacity:1}50%{opacity:0.88}}
+.breaking-banner::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);animation:bshimmer 2s linear infinite}
+@keyframes bshimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.hero-cols{display:grid;grid-template-columns:1fr 2fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:768px){.hero-cols{grid-template-columns:1fr}}
+.col-l,.col-r{display:flex;flex-direction:column;gap:11px}
+.polaroid{background:white;padding:11px 11px 46px;box-shadow:5px 5px 14px rgba(0,0,0,0.28);transform:rotate(-3.5deg);position:relative;border:1px solid #ddd;transition:transform 0.3s}
+.polaroid:hover{transform:rotate(0deg) scale(1.03);z-index:10}
+.polaroid-img{width:100%;aspect-ratio:1;overflow:hidden;background:linear-gradient(135deg,var(--yellow) 0%,var(--orange) 40%,var(--coral) 70%,var(--hot-pink) 100%);display:flex;align-items:center;justify-content:center;font-size:4.5rem;position:relative}
+.polaroid-lbl{font-family:'Caveat',cursive;font-size:1rem;text-align:center;margin-top:7px;color:#222}
+.tape-top{position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:55px;height:22px;background:rgba(255,215,0,0.65);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);border-radius:2px}
+.wanted{background:var(--cream);border:5px double var(--ink);padding:14px;text-align:center;position:relative;transform:rotate(1.5deg);box-shadow:4px 4px 10px rgba(0,0,0,0.22);transition:transform 0.3s}
+.wanted:hover{transform:rotate(0deg) scale(1.02)}
+.wanted-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.5rem;letter-spacing:8px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:2px 0;margin-bottom:9px}
+.wanted-face{width:100%;aspect-ratio:1;background:linear-gradient(160deg,#f0d0a0,#e0b080);display:flex;align-items:center;justify-content:center;font-size:4.5rem;border:3px solid var(--ink);margin-bottom:9px}
+.wanted-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;border-bottom:2px solid var(--ink);margin-bottom:5px}
+.wanted-dets{font-family:'Special Elite',cursive;font-size:0.63rem;text-align:left}
+.wanted-rew{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:700;color:var(--coral);margin-top:7px;border-top:2px solid var(--ink);padding-top:4px}
+.article-col{font-family:'Special Elite',cursive;font-size:0.82rem;line-height:1.6}
+.article-body{column-count:2;column-gap:18px;column-rule:1px solid #999}
+@media(max-width:600px){.article-body{column-count:1}}
+.drop-cap::first-letter{font-family:'Playfair Display',serif;font-size:3.8rem;font-weight:900;float:left;line-height:0.75;margin-right:5px;margin-top:4px;color:var(--coral)}
+.pullq{background:var(--yellow);padding:9px 13px;margin:9px 0;border-left:5px solid var(--coral);border-right:5px solid var(--coral);font-family:'Abril Fatface',serif;font-style:italic;font-size:1rem;color:var(--ink);transform:rotate(0.5deg);break-inside:avoid;box-shadow:3px 3px 0 var(--coral)}
+.stickybox{padding:12px;font-family:'Caveat',cursive;font-size:1rem;line-height:1.6;box-shadow:3px 3px 8px rgba(0,0,0,0.18);position:relative;transition:transform 0.3s}
+.stickybox:hover{transform:rotate(0deg) scale(1.03);z-index:10}
+.stickybox::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:rgba(0,0,0,0.12)}
+.stamp{position:absolute;font-family:'Oswald',sans-serif;font-weight:700;font-size:0.9rem;letter-spacing:3px;text-transform:uppercase;border:4px solid currentColor;padding:4px 9px;border-radius:3px;transform:rotate(var(--r,-15deg));opacity:0.75}
+.float-sticker{position:absolute;font-size:2rem;pointer-events:none;user-select:none;animation:fdrift ease-in-out infinite}
+@keyframes fdrift{0%,100%{transform:translateY(0) rotate(var(--r,5deg))}50%{transform:translateY(-11px) rotate(calc(var(--r,5deg) + 8deg))}}
+.hero-cta{text-align:center;margin:18px 0}
+.cta-btn{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(1rem,2.8vw,1.6rem);letter-spacing:4px;color:var(--ink);background:linear-gradient(135deg,var(--yellow),var(--orange));border:4px solid var(--ink);padding:15px 46px;cursor:pointer;text-transform:uppercase;display:inline-block;text-decoration:none;box-shadow:6px 6px 0 var(--ink);transition:all 0.15s;animation:ctashake 4.5s ease-in-out infinite}
+@keyframes ctashake{0%,88%,100%{transform:translate(0)}90%{transform:translate(-3px,1px)}92%{transform:translate(3px,-1px)}94%{transform:translate(-2px,2px)}96%{transform:translate(2px,-1px)}}
+.cta-btn:hover{transform:translate(-4px,-4px)!important;animation:none;box-shadow:10px 10px 0 var(--ink);background:linear-gradient(135deg,var(--hot-pink),var(--coral));color:white}
+
+/* SECTION 2 – PARTY DETAILS */
+#details{background:var(--cream);padding:55px 20px;position:relative;overflow:hidden;border-top:5px double var(--ink);border-bottom:5px double var(--ink)}
+.sec-hl{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(1.8rem,5.5vw,4rem);text-align:center;color:var(--ink);text-transform:uppercase;margin-bottom:8px}
+.sec-sub{font-family:'Caveat',cursive;font-size:1.25rem;text-align:center;color:var(--coral);margin-bottom:36px}
+.fbi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:1100px;margin:0 auto}
+.fbi-card{background:white;border:3px solid var(--ink);padding:18px;position:relative;transform:rotate(var(--r,0deg));box-shadow:5px 5px 0 var(--ink);transition:all 0.25s;cursor:default}
+.fbi-card:hover{transform:rotate(0deg) translateY(-5px);box-shadow:8px 8px 0 var(--coral)}
+.fbi-card::before{content:attr(data-lbl);position:absolute;top:-12px;left:13px;background:var(--coral);color:white;font-family:'Oswald',sans-serif;font-weight:700;font-size:0.7rem;padding:2px 9px;letter-spacing:2px;border:2px solid var(--ink)}
+.fbi-icon{font-size:2.3rem;margin-bottom:9px;display:block}
+.fbi-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:1rem;letter-spacing:2px;margin-bottom:7px;color:var(--ink);text-transform:uppercase}
+.fbi-val{font-family:'Caveat',cursive;font-size:1.35rem;color:var(--coral);font-weight:700;margin-bottom:4px}
+.fbi-note{font-family:'Special Elite',cursive;font-size:0.72rem;color:#555}
+.sticky-cluster{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
+
+/* RIPPED EDGE */
+.ripped{height:28px;position:relative;overflow:hidden;margin:-1px 0;z-index:2}
+.ripped::before{content:'';position:absolute;bottom:0;left:-5%;width:110%;height:38px;clip-path:polygon(0 40%,3% 0,7% 35%,12% 5%,17% 45%,22% 8%,27% 42%,32% 10%,37% 48%,42% 6%,47% 40%,52% 12%,57% 44%,62% 8%,67% 38%,72% 4%,77% 42%,82% 10%,87% 46%,92% 6%,97% 38%,100% 40%,100% 100%,0 100%)}
+.ripped.from-cream::before{background:var(--cream)}
+.ripped.from-teal::before{background:var(--deep-teal)}
+.ripped.from-paper::before{background:var(--aged-paper)}
+.ripped.flip{transform:scaleY(-1)}
+
+/* SECTION 3 – TIMELINE */
+#timeline{background:var(--deep-teal);padding:55px 20px;position:relative;overflow:hidden}
+.tl-hl{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(1.8rem,5.5vw,3.8rem);color:var(--yellow);text-align:center;text-transform:uppercase;text-shadow:3px 3px 0 var(--coral);margin-bottom:8px}
+.tl-sub{font-family:'Caveat',cursive;font-size:1.25rem;color:var(--turquoise);text-align:center;margin-bottom:45px}
+.mission-track{max-width:780px;margin:0 auto;position:relative;display:flex;flex-direction:column}
+.mission-track::before{content:'';position:absolute;left:56px;top:0;bottom:0;width:4px;background:repeating-linear-gradient(to bottom,var(--yellow) 0,var(--yellow) 14px,transparent 14px,transparent 24px)}
+@media(max-width:560px){.mission-track::before{left:26px}}
+.mstep{display:flex;align-items:flex-start;gap:18px;margin-bottom:18px;position:relative;padding-left:86px;transition:transform 0.3s}
+@media(max-width:560px){.mstep{padding-left:52px}}
+.mstep:hover{transform:translateX(7px)}
+.mdot{position:absolute;left:40px;top:13px;width:34px;height:34px;border-radius:50%;background:var(--yellow);border:4px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:3px 3px 0 var(--coral);animation:dpulse 2.2s ease-in-out infinite}
+@media(max-width:560px){.mdot{left:11px;width:28px;height:28px;font-size:1rem}}
+@keyframes dpulse{0%,100%{box-shadow:3px 3px 0 var(--coral),0 0 0 0 rgba(255,215,0,0.4)}50%{box-shadow:3px 3px 0 var(--coral),0 0 0 9px rgba(255,215,0,0)}}
+.mcard{background:white;border:3px solid var(--ink);padding:13px 17px;width:100%;transform:rotate(var(--r,0deg));box-shadow:4px 4px 0 rgba(255,215,0,0.45);transition:transform 0.3s}
+.mcard:hover{transform:rotate(0deg)}
+.mtime{font-family:'Oswald',sans-serif;font-size:0.75rem;color:var(--coral);letter-spacing:2px;font-weight:700;margin-bottom:3px}
+.mtitle{font-family:'Abril Fatface',serif;font-size:1.1rem;color:var(--ink);margin-bottom:5px}
+.mdesc{font-family:'Special Elite',cursive;font-size:0.77rem;color:#444;line-height:1.5}
+.mdanger{display:inline-block;background:var(--coral);color:white;font-family:'Oswald',sans-serif;font-size:0.62rem;font-weight:700;padding:1px 6px;letter-spacing:1px;margin-top:5px;text-transform:uppercase}
+
+/* SECTION 4 – BRIDE LORE */
+#lore{background:var(--aged-paper);padding:55px 20px;border-top:5px double var(--ink);position:relative;overflow:hidden}
+.lore-hl{font-family:'UnifrakturMaguntia',cursive;font-size:clamp(1.8rem,6.5vw,4.5rem);color:var(--ink);text-align:center;margin-bottom:8px;transform:rotate(-0.8deg);display:block}
+.lore-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;max-width:1100px;margin:26px auto}
+.lcard{background:white;padding:14px;position:relative;border:2px solid var(--ink);transform:rotate(var(--r,0deg));transition:all 0.3s;cursor:pointer;box-shadow:4px 4px 0 rgba(0,0,0,0.18)}
+.lcard:hover{transform:rotate(0deg) scale(1.05) translateY(-5px);box-shadow:8px 8px 0 var(--coral);z-index:10}
+.lnum{font-family:'Abril Fatface',serif;font-size:2.8rem;color:var(--coral);line-height:1;margin-bottom:4px}
+.ltitle{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;font-style:italic;margin-bottom:7px}
+.ltext{font-family:'Special Elite',cursive;font-size:0.73rem;line-height:1.5;color:#444}
+.ltag{display:inline-block;background:var(--yellow);font-family:'Oswald',sans-serif;font-size:0.58rem;letter-spacing:1px;padding:1px 6px;margin-top:5px;border:1px solid var(--ink);text-transform:uppercase}
+.crimerec{max-width:680px;margin:28px auto;background:white;border:5px double var(--ink);padding:28px;position:relative;transform:rotate(-0.4deg);box-shadow:8px 8px 0 rgba(0,0,0,0.18)}
+.crec-hdr{text-align:center;border-bottom:3px double var(--ink);padding-bottom:13px;margin-bottom:18px}
+.crec-title{font-family:'Oswald',sans-serif;font-size:1.7rem;font-weight:700;letter-spacing:5px}
+.crec-num{font-family:'Special Elite',cursive;font-size:0.75rem;color:#666;margin-top:4px}
+.crec-grid{display:grid;grid-template-columns:auto 1fr;gap:5px 13px;font-family:'Special Elite',cursive;font-size:0.78rem}
+.crec-lbl{font-weight:700;color:#333;white-space:nowrap}
+.crec-val{color:#555}
+.crec-charges{margin-top:13px;border-top:2px solid var(--ink);padding-top:13px}
+.charge{margin-bottom:7px;display:flex;gap:9px;align-items:flex-start}
+.ccode{font-family:'Oswald',sans-serif;font-size:0.67rem;background:var(--coral);color:white;padding:1px 5px;flex-shrink:0;margin-top:2px}
+.cdesc{font-family:'Special Elite',cursive;font-size:0.77rem;line-height:1.4}
+.rec-stamp{position:absolute;bottom:22px;right:22px;transform:rotate(14deg);font-family:'Oswald',sans-serif;font-size:1.9rem;font-weight:700;color:var(--coral);border:5px solid var(--coral);padding:4px 10px;border-radius:3px;opacity:0.68;letter-spacing:3px}
+
+/* SECTION 5 – RSVP */
+#rsvp{background:linear-gradient(135deg,var(--deep-teal),#001a22);padding:55px 20px;position:relative;overflow:hidden}
+.rsvp-wrap{max-width:680px;margin:0 auto;background:var(--cream);border:5px double var(--ink);padding:36px;position:relative;transform:rotate(-0.4deg);box-shadow:10px 10px 0 rgba(0,0,0,0.28)}
+.rsvp-hl{font-family:'UnifrakturMaguntia',cursive;font-size:clamp(1.8rem,5.5vw,3.8rem);color:var(--ink);text-align:center;margin-bottom:4px}
+.rsvp-sub{font-family:'Caveat',cursive;font-size:1.15rem;color:var(--coral);text-align:center;margin-bottom:26px}
+.fg{margin-bottom:18px}
+.fl{font-family:'Oswald',sans-serif;font-weight:700;font-size:0.82rem;letter-spacing:2px;text-transform:uppercase;color:var(--ink);display:block;margin-bottom:5px}
+.fi,.fs{width:100%;background:white;border:3px solid var(--ink);padding:9px 13px;font-family:'Caveat',cursive;font-size:1.15rem;color:var(--ink);outline:none;transition:all 0.2s;box-shadow:3px 3px 0 var(--ink);appearance:none;-webkit-appearance:none}
+.fi:focus,.fs:focus{border-color:var(--coral);box-shadow:3px 3px 0 var(--coral)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+@media(max-width:480px){.frow{grid-template-columns:1fr}}
+.rsvp-btn{width:100%;padding:16px;margin-top:8px;font-family:'Oswald',sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:4px;text-transform:uppercase;background:linear-gradient(135deg,var(--hot-pink),var(--coral));color:white;border:4px solid var(--ink);cursor:pointer;box-shadow:6px 6px 0 var(--ink);transition:all 0.15s;animation:rbounce 2.2s ease-in-out infinite}
+@keyframes rbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.rsvp-btn:hover{transform:translate(-3px,-3px) scale(1.02)!important;animation:none;box-shadow:9px 9px 0 var(--ink);background:linear-gradient(135deg,var(--yellow),var(--orange));color:var(--ink)}
+.rsvp-tape{position:absolute;height:22px;background:rgba(255,215,0,0.6);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);border-radius:2px}
+
+/* SUCCESS SCREEN */
+#success{display:none;position:fixed;inset:0;z-index:9990;background:var(--deep-teal);flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.suc-msg{font-family:'UnifrakturMaguntia',cursive;font-size:clamp(2rem,7vw,4.5rem);color:var(--yellow);text-align:center;padding:0 20px;text-shadow:3px 3px 0 var(--coral);animation:sucpop 0.55s cubic-bezier(0.175,0.885,0.32,1.5)}
+@keyframes sucpop{from{transform:scale(0) rotate(-10deg)}to{transform:scale(1) rotate(0)}}
+.suc-sub{font-family:'Caveat',cursive;font-size:1.4rem;color:var(--turquoise);text-align:center;margin-top:13px}
+.confetti-p{position:absolute;width:10px;height:10px;border-radius:2px;animation:cfall linear forwards}
+@keyframes cfall{0%{transform:translateY(-80px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.close-suc{margin-top:26px;padding:13px 38px;font-family:'Oswald',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:3px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);cursor:pointer;text-transform:uppercase;box-shadow:4px 4px 0 var(--ink);transition:all 0.2s}
+.close-suc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+
+/* FISH SWIM */
+.fish-swim{position:fixed;pointer-events:none;z-index:0;animation:swimacross linear;white-space:nowrap}
+@keyframes swimacross{from{left:-80px;opacity:0.65}5%{opacity:0.65}95%{opacity:0.65}to{left:110vw;opacity:0}}
+
+/* VHS glitch */
+#vhs{position:fixed;top:0;left:0;right:0;height:100%;pointer-events:none;z-index:998;opacity:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 3px,rgba(255,255,255,0.025) 3px,rgba(255,255,255,0.025) 4px);animation:vhsflash 15s ease-in-out infinite}
+@keyframes vhsflash{0%,95%,100%{opacity:0}97%{opacity:1}}
+
+/* MUSIC PLAYER */
+#player{position:fixed;bottom:18px;right:18px;z-index:500;background:var(--deep-teal);border:4px solid var(--yellow);padding:11px 13px;width:230px;box-shadow:6px 6px 0 var(--coral);transform:rotate(-1.5deg);transition:transform 0.3s}
+#player:hover{transform:rotate(0deg)}
+.p-hdr{font-family:'Oswald',sans-serif;font-size:0.62rem;letter-spacing:3px;color:var(--turquoise);text-transform:uppercase;margin-bottom:7px;border-bottom:1px solid var(--teal);padding-bottom:5px;display:flex;justify-content:space-between;align-items:center}
+.p-title{font-family:'Caveat',cursive;color:var(--yellow);font-size:0.95rem;font-weight:700;margin-bottom:7px;overflow:hidden;white-space:nowrap}
+.p-scroll{animation:pscroll 9s linear infinite;display:inline-block}
+@keyframes pscroll{0%{transform:translateX(0)}50%{transform:translateX(-40%)}100%{transform:translateX(0)}}
+.eq{display:flex;align-items:flex-end;gap:3px;height:24px;margin-bottom:9px}
+.eqb{width:5px;background:var(--yellow);border-radius:2px 2px 0 0;animation:eqbounce ease-in-out infinite;animation-play-state:paused;height:4px}
+.eqb:nth-child(odd){background:var(--coral)}
+@keyframes eqbounce{0%,100%{height:4px}50%{height:var(--h,18px)}}
+.p-controls{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.playbtn{width:34px;height:34px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.95rem;color:var(--ink);transition:all 0.2s;box-shadow:2px 2px 0 var(--coral);flex-shrink:0}
+.playbtn:hover{background:var(--coral);color:white;transform:scale(1.1)}
+.vol-wrap{flex:1;display:flex;align-items:center;gap:5px}
+.vol-ico{color:var(--turquoise);font-size:0.85rem;cursor:pointer;flex-shrink:0}
+input[type=range]{flex:1;height:4px;accent-color:var(--yellow);cursor:pointer}
+.mutebtn{background:none;border:2px solid var(--teal);color:var(--turquoise);font-size:0.65rem;cursor:pointer;padding:2px 5px;font-family:'Oswald',sans-serif;transition:all 0.2s}
+.mutebtn:hover{border-color:var(--yellow);color:var(--yellow)}
+.p-footer{font-family:'Special Elite',cursive;font-size:0.58rem;color:var(--turquoise);text-align:center;border-top:1px solid var(--teal);padding-top:5px}
+.mnotes{position:absolute;top:-5px;left:-5px;right:-5px;pointer-events:none;overflow:hidden;height:55px}
+.mnote{position:absolute;font-size:0.95rem;color:var(--yellow);opacity:0;animation:nfloat 3s ease-in-out infinite}
+@keyframes nfloat{0%{opacity:0;transform:translateY(0) rotate(0)}20%{opacity:0.85}100%{opacity:0;transform:translateY(-45px) rotate(20deg)}}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--sand);padding:28px 20px;text-align:center}
+.foot-title{font-family:'UnifrakturMaguntia',cursive;font-size:1.9rem;color:var(--yellow);margin-bottom:7px}
+.foot-txt{font-family:'Special Elite',cursive;font-size:0.72rem;opacity:0.68;line-height:1.9}
+.foot-h{font-size:1.4rem;letter-spacing:5px;margin-top:9px}
+
+/* HALFTONE */
+.halftone{background-image:radial-gradient(circle,rgba(0,0,0,0.07) 1px,transparent 1px);background-size:8px 8px}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s cubic-bezier(0.175,0.885,0.32,1.1)}
+.reveal.seen{opacity:1;transform:translateY(0)}
+
+/* HALFTONE on hero */
+#hero.halftone{background-color:var(--aged-paper)}
+</style>
+</head>
+<body>
+
+<div id="vhs"></div>
+<div id="bublayer"></div>
+<div id="fishlayer"></div>
+
+<!-- ===== LOADER ===== -->
+<div id="loader">
+  <div class="lbub-wrap" id="lbubwrap"></div>
+  <div class="loader-hl">The Bikini Bottom<br>Bachelorette Bureau</div>
+  <div class="loader-sub">📡 Establishing connection to Bikini Bottom… 📡</div>
+  <div class="loader-prog"><div class="loader-bar"></div></div>
+  <div class="loader-fish">🐠</div>
+</div>
+
+<!-- ===== ENTRY ===== -->
+<div id="entry">
+  <div class="entry-particles" id="eparticles"></div>
+  <div class="entry-tape"></div>
+  <div style="position:relative;text-align:center;padding:0 20px">
+    <div style="font-family:'Oswald',sans-serif;font-size:0.78rem;letter-spacing:4px;color:var(--coral);margin-bottom:9px;text-transform:uppercase">⚠ TOP SECRET — CLASSIFIED DOCUMENT ⚠</div>
+    <div class="entry-hl">BIKINI BOTTOM<br>BACHELORETTE BUREAU</div>
+    <div class="entry-sub">BREAKING: Local woman officially enters her WIFE ERA<br>Authorities unable to contain the chaos 🚨</div>
+    <div style="font-family:'Caveat',cursive;font-size:0.95rem;color:rgba(255,255,255,0.45);margin:9px 0">— A CLASSIFIED GIRLS-ONLY OPERATION —</div>
+    <button class="entry-btn" id="enterbtn">🐠 ENTER THE CHAOS 🐠</button>
+    <div class="entry-warn">⚠ Warning: Entering this dimension may cause irreversible fun ⚠</div>
+  </div>
+</div>
+
+<!-- ===== MUSIC PLAYER ===== -->
+<div id="player" style="display:none">
+  <div class="mnotes" id="mnotes"></div>
+  <div class="p-hdr">
+    <span>🐚 BIKINI FM 🐚</span>
+    <button class="mutebtn" id="mutebtn" onclick="toggleMute()">MUTE</button>
+  </div>
+  <div class="p-title"><span class="p-scroll">🎵 Underwater Aloha Party Mix • Hawaiian Tabloid Sessions •</span></div>
+  <div class="eq" id="eq"></div>
+  <div class="p-controls">
+    <button class="playbtn" id="playbtn" onclick="togglePlay()">▶</button>
+    <div class="vol-wrap">
+      <span class="vol-ico" onclick="toggleMute()">🔊</span>
+      <input type="range" id="volslider" min="0" max="1" step="0.05" value="0.5" oninput="setVol(this.value)">
+    </div>
+  </div>
+  <div class="p-footer">♪ NOW PLAYING: BIKINI BOTTOM BACHELORETTE SESSIONS ♪</div>
+</div>
+
+<!-- ===== MAIN ===== -->
+<div id="main">
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <span class="ticker-label">🚨 BREAKING</span>
+  <span class="ticker-txt">LOCAL BRIDE SPOTTED LOSING HER MIND AT HEN PARTY PLANNING SESSION • WITNESSES REPORT UNUSUAL JOY LEVELS • EMOTIONAL SUPPORT GIRLS NIGHT DECLARED NATIONAL EMERGENCY • BRIDE'S PAST CRIMES UNDER INVESTIGATION • MERMAID SQUAD ASSEMBLES AT BIKINI BOTTOM • KARAOKE MACHINE FEARED DESTROYED • GLITTER SHORTAGE EXPECTED • FISH REPORTERS DISPATCHED TO SCENE • ALL UNITS ALERT: THE BACHELORETTE IS ON THE LOOSE •&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero" class="halftone">
+  <div class="hero-noise"></div>
+  <span class="float-sticker" style="top:10%;right:5%;--r:12deg;animation-duration:4.5s">💅</span>
+  <span class="float-sticker" style="top:22%;left:2%;--r:-8deg;animation-duration:5.5s;animation-delay:1s">🐚</span>
+  <span class="float-sticker" style="bottom:22%;right:2%;--r:14deg;animation-duration:6s;animation-delay:2s">⭐</span>
+  <span class="float-sticker" style="bottom:33%;left:1%;--r:-12deg;animation-duration:4.8s;animation-delay:0.6s">🌺</span>
+
+  <div class="hero-inner">
+    <div class="masthead">
+      <div class="masthead-top">
+        <span>VOL. XCIX · NO. 420</span>
+        <span>THE UNDERWATER EDITION</span>
+        <span>PRICE: ONE KRABBY PATTY</span>
+      </div>
+      <hr class="masthead-rule">
+      <div class="masthead-title">The Bikini Bottom Bachelorette Bugle</div>
+      <div class="masthead-tag">"All the Gossip That's Unfit to Print — We Print Anyway" · Est. Under the Sea · Since Forever</div>
+      <hr class="masthead-rule">
+      <div class="masthead-ed">
+        <span>GIRLS-ONLY SPECIAL EDITION</span>
+        <span>🐟 EXCLUSIVELY FOR BADDIES 🐟</span>
+        <span>TOP SECRET DISTRIBUTION</span>
+      </div>
+    </div>
+
+    <div class="breaking-banner">🚨 BREAKING: LOCAL BRIDE ENTERS HER WIFE ERA — BIKINI BOTTOM IN FULL CHAOS 🚨</div>
+
+    <div class="hero-headline">SHE'S DOING IT.<br><span style="color:var(--coral)">SHE'S ACTUALLY</span><br>DOING IT.</div>
+    <div class="hero-sub">"Local Woman Survives Her 20s &amp; Immediately Gets Engaged" — Full Story Inside</div>
+
+    <div class="hero-cols">
+      <!-- LEFT -->
+      <div class="col-l">
+        <div class="polaroid">
+          <div class="tape-top"></div>
+          <div class="polaroid-img">
+            <span>👰</span>
+            <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(255,20,147,0.72);padding:4px;font-family:'Caveat',cursive;font-size:0.85rem;color:white;text-align:center">SUSPECT SPOTTED</div>
+          </div>
+          <div class="polaroid-lbl">THE BRIDE 😭💍<br><span style="font-size:0.78rem;color:#777">Last known photo. Crying? Glowing? Both.</span></div>
+        </div>
+        <div class="stickybox" style="background:#98FB98;transform:rotate(-2.5deg)">
+          <strong>EDITOR'S NOTE:</strong><br>
+          She's not just getting married.<br>She's ascending. And we're HERE for it.<br>
+          <span style="color:var(--coral)">— Bikini Bottom Bugle Desk</span>
+        </div>
+        <div style="background:var(--yellow);border:3px solid var(--ink);padding:11px;transform:rotate(1deg);box-shadow:4px 4px 0 var(--ink)">
+          <div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:0.72rem;letter-spacing:2px;margin-bottom:7px;border-bottom:2px solid var(--ink);padding-bottom:4px">TOP 5 CRIMES</div>
+          <div style="font-family:'Special Elite',cursive;font-size:0.68rem;line-height:2">
+            ☑ Being absolutely iconic<br>☑ Endangering fun levels<br>☑ Excessive girlbossery<br>☑ Refusing to be normal<br>☑ Getting engaged before us
+          </div>
+        </div>
+      </div>
+
+      <!-- CENTER -->
+      <div class="article-col">
+        <div style="text-align:center;margin-bottom:9px">
+          <span style="font-family:'Oswald',sans-serif;font-size:0.72rem;letter-spacing:3px;color:#666;text-transform:uppercase">Special Investigative Report by</span><br>
+          <span style="font-family:'Caveat',cursive;font-size:1.05rem;color:var(--coral)">Staff Correspondent, Bikini Bottom Bureau</span>
+        </div>
+        <div class="article-body">
+          <p class="drop-cap" style="margin-bottom:11px">Bikini Bottom — Sources close to the investigation confirm that local woman, renowned for her chaotic energy and impeccable dancing, has officially entered what experts are calling "her WIFE ERA." The news sent shockwaves through Goo Lagoon and beyond.</p>
+          <div class="pullq">"I saw it with my own eyes. She was glowing. Suspiciously, dangerously glowing." — Sandy Cheeks, Eyewitness</div>
+          <p style="margin-bottom:11px">The bachelorette, described by close sources as "the funniest person in the room at all times," was last seen frantically planning what intelligence reports classify as a "girls night of biblical proportions." Officials are monitoring the situation closely.</p>
+          <p style="margin-bottom:11px">"We knew it was coming," admitted one anonymous fish. "The signs were all there. The Pinterest boards. The engagement ring screenshots. The mysterious group chat that none of us were in."</p>
+          <div class="pullq">"She's been preparing for this her entire life. We never stood a chance." — Mrs. Puff, Concerned Educator</div>
+          <p style="margin-bottom:11px">Local authorities have issued a high-alert warning for the following evening, citing "unprecedented chaos potential," "extreme fun density," and "a confirmed mermaid squad in the area."</p>
+          <p>This reporter has been covering Bikini Bottom events for 14 years and has NEVER seen energy like this. Something historical is about to happen. <em>We recommend showing up.</em></p>
+        </div>
+        <div style="margin-top:13px;border-top:2px solid var(--ink);padding-top:9px;text-align:center;font-family:'Permanent Marker',cursive;font-size:1.3rem;color:var(--coral);transform:rotate(-2deg)">→ JOIN OR MISS OUT ←</div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="col-r">
+        <div class="wanted">
+          <div class="tape-top"></div>
+          <div class="wanted-title">WANTED</div>
+          <div class="wanted-face"><span>👰‍♀️</span></div>
+          <div class="wanted-name">THE BRIDE</div>
+          <div class="wanted-dets">STATUS: Dangerously Iconic<br>HAIR: Perfect (suspicious)<br>LAST SEEN: Planning chaos<br>ALIASES: Queen, Bestie, The One</div>
+          <div class="wanted-rew">REWARD: ONE WILD NIGHT</div>
+        </div>
+        <div style="background:var(--hot-pink);border:3px solid var(--ink);padding:11px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--ink);color:white">
+          <div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:0.85rem;letter-spacing:2px;margin-bottom:7px;border-bottom:2px solid white;padding-bottom:4px">📍 CLASSIFIED INTEL</div>
+          <div style="font-family:'Caveat',cursive;font-size:1.05rem;line-height:1.9">📅 DATE: CLASSIFIED<br>🕗 TIME: WHEN SHE SAYS<br>📍 LOCATION: DISCLOSED<br>👗 DRESS CODE: SERVE LOOKS<br>💅 VIBE: ICONIC<br>🚫 BOYS: NOT INVITED</div>
+        </div>
+        <div class="stickybox" style="background:#FFB6C1;transform:rotate(2.5deg)">
+          <strong>MISSION STATUS: 🔴 ACTIVE</strong><br><br>
+          All agents must report by designated hour. No excuses. This is non-negotiable. She's only getting married ONCE (probably).
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-cta reveal">
+      <a href="#details" class="cta-btn">🐠 ACCESS CONFIDENTIAL FILES 🐠</a>
+    </div>
+  </div>
+
+  <div class="stamp" style="color:var(--coral);top:14%;right:7%;--r:20deg">SCANDALOUS</div>
+  <div class="stamp" style="color:var(--teal);bottom:14%;left:4%;--r:-12deg">CLASSIFIED</div>
+  <div class="stamp" style="color:var(--hot-pink);top:58%;right:2%;--r:8deg;font-size:0.8rem">TOP SECRET</div>
+</section>
+
+<div class="ripped from-cream"></div>
+
+<!-- ===== PARTY DETAILS ===== -->
+<section id="details">
+  <span class="float-sticker" style="top:4%;right:2%;--r:15deg;animation-duration:5.5s">🐡</span>
+  <span class="float-sticker" style="top:35%;left:1%;--r:-10deg;animation-duration:6.5s;animation-delay:1s">🦀</span>
+  <div style="max-width:920px;margin:0 auto;position:relative">
+    <div style="font-family:'Oswald',sans-serif;font-size:0.78rem;letter-spacing:4px;color:var(--coral);text-align:center;margin-bottom:9px;text-transform:uppercase">— TOP SECRET CASE FILE #HEN420 —</div>
+    <div class="sec-hl reveal">CLASSIFIED OPERATION BRIEFS</div>
+    <div class="sec-sub reveal">Everything you need to know. Memorize it. Then eat this page.</div>
+    <div class="fbi-grid">
+      <div class="fbi-card reveal" data-lbl="📅 INTEL" style="--r:-1.5deg">
+        <span class="fbi-icon">📅</span>
+        <div class="fbi-title">The Date</div>
+        <div class="fbi-val">TBA BY THE BOSS</div>
+        <div class="fbi-note">Mark your calendar in pink sparkle gel pen. No excuses accepted. Not even death.</div>
+      </div>
+      <div class="fbi-card reveal" data-lbl="🕐 TIMING" style="--r:1deg">
+        <span class="fbi-icon">🕗</span>
+        <div class="fbi-title">Mission Start</div>
+        <div class="fbi-val">WHEN SHE SAYS SO</div>
+        <div class="fbi-note">Be there 20 minutes early. Or 2 hours late. Chaos operates on its own schedule.</div>
+      </div>
+      <div class="fbi-card reveal" data-lbl="📍 LOCATION" style="--r:-0.5deg">
+        <span class="fbi-icon">🌊</span>
+        <div class="fbi-title">The Venue</div>
+        <div class="fbi-val">BIKINI BOTTOM HQ</div>
+        <div class="fbi-note">Location confirmed via encrypted group chat. Do NOT share with fish.</div>
+      </div>
+      <div class="fbi-card reveal" data-lbl="👗 DRESS CODE" style="--r:2deg">
+        <span class="fbi-icon">💅</span>
+        <div class="fbi-title">Dress Code</div>
+        <div class="fbi-val">SERVE LOOKS OR GO HOME</div>
+        <div class="fbi-note">Pink encouraged but not mandatory. Looking iconic: required.</div>
+      </div>
+      <div class="fbi-card reveal" data-lbl="🎒 BRING" style="--r:-1deg">
+        <span class="fbi-icon">🎒</span>
+        <div class="fbi-title">What to Bring</div>
+        <div class="fbi-val">YOURSELF + THE VIBES</div>
+        <div class="fbi-note">ID, cash for emergencies, emotional support playlist, good stories.</div>
+      </div>
+      <div class="fbi-card reveal" data-lbl="☎ EMERGENCY" style="--r:1.5deg">
+        <span class="fbi-icon">📞</span>
+        <div class="fbi-title">Emergency Line</div>
+        <div class="fbi-val">CONTACT THE BRIDE</div>
+        <div class="fbi-note">Emergencies only: lost, emotional breakdown, shoe malfunction, or spotting a cute boy.</div>
+      </div>
+    </div>
+    <div class="sticky-cluster">
+      <div class="stickybox reveal" style="background:var(--yellow);transform:rotate(-2.5deg);max-width:215px"><strong>🐚 SURVIVAL TIPS:</strong><br>1. Hydrate between drinks<br>2. Bodycon = corseted<br>3. Bathroom buddy system<br>4. "5 more mins" = 45 mins</div>
+      <div class="stickybox reveal" style="background:#B0E0E6;transform:rotate(2deg);max-width:215px"><strong>💎 DRESS CODE RULES:</strong><br>✓ Anything pink<br>✓ Something shiny<br>✓ Heels (optional)<br>✗ Ugly cry before 1am</div>
+      <div class="stickybox reveal" style="background:#DDA0DD;transform:rotate(-1deg);max-width:215px"><strong>🚨 PROHIBITED:</strong><br>✗ Boys<br>✗ Bad vibes<br>✗ Sober regrets<br>✗ Leaving before karaoke</div>
+      <div class="stickybox reveal" style="background:#98FB98;transform:rotate(2.5deg);max-width:215px"><strong>🐟 SQUAD ROLES:</strong><br>👑 Bride: The Queen<br>📸 Chief Photographer<br>🎤 Karaoke Captain<br>💃 Dance Floor Enforcer</div>
+    </div>
+  </div>
+</section>
+
+<div class="ripped from-teal flip"></div>
+
+<!-- ===== TIMELINE ===== -->
+<section id="timeline">
+  <span class="float-sticker" style="top:4%;left:2%;--r:10deg;animation-duration:5.5s;font-size:1.8rem;color:white">🐙</span>
+  <span class="float-sticker" style="bottom:8%;right:2%;--r:-8deg;animation-duration:7s;animation-delay:2s;font-size:1.8rem;color:white">🦑</span>
+  <div class="tl-hl reveal">HIGH-RISK MISSION BRIEFING</div>
+  <div class="tl-sub reveal">The Official Schedule of Events — Handle With Care</div>
+  <div class="mission-track">
+    <div class="mstep reveal"><div class="mdot">👑</div><div class="mcard" style="--r:0.5deg"><div class="mtime">HOUR ZERO — PRE-GAME</div><div class="mtitle">GLAM TRANSFORMATION PROTOCOL</div><div class="mdesc">All agents assemble at safe house. Hair, makeup, outfits reviewed. Group photo session initiated. Pregame beverages deployed. The bride is transformed into a Certified Icon.</div><span class="mdanger">⚠ RISK: MILD GLITTER EXPLOSION</span></div></div>
+    <div class="mstep reveal"><div class="mdot">🥂</div><div class="mcard" style="--r:-1deg"><div class="mtime">PHASE 1 — FIRST ROUND</div><div class="mtitle">COCKTAIL DEPLOYMENT CEREMONY</div><div class="mdesc">First drinks ordered. Speeches attempted. Toast to the bride results in immediate emotional escalation. Someone will cry. We know who. She knows who.</div><span class="mdanger">⚠ RISK: EMOTIONAL SPEECHES</span></div></div>
+    <div class="mstep reveal"><div class="mdot">🎤</div><div class="mcard" style="--r:1deg"><div class="mtime">PHASE 2 — KARAOKE EMERGENCY</div><div class="mtitle">VOCAL CHAOS EVENT</div><div class="mdesc">Karaoke machine activated. Every Shania Twain song performed back-to-back. The group forgets lyrics but commits harder. One agent loses voice by midnight. Backup dancers emerge naturally.</div><span class="mdanger">🔴 HIGH RISK: VOCAL CASUALTIES</span></div></div>
+    <div class="mstep reveal"><div class="mdot">💃</div><div class="mcard" style="--r:-0.5deg"><div class="mtime">PHASE 3 — DANCE FLOOR SITUATION</div><div class="mtitle">CERTIFIED DANCE FLOOR TAKEOVER</div><div class="mdesc">Group migrates to dance floor. Territory claimed. Operations at maximum capacity. Someone requests Beyoncé. Everyone screams. The bride is lifted ceremoniously.</div><span class="mdanger">⚠ RISK: SHOE LOSSES</span></div></div>
+    <div class="mstep reveal"><div class="mdot">🚻</div><div class="mcard" style="--r:0.7deg"><div class="mtime">PHASE 4 — BATHROOM SUMMIT</div><div class="mtitle">EMOTIONAL DEBRIEF SESSION</div><div class="mdesc">Emergency bathroom meeting convened. All agents attend. Mascara repaired. Three separate declarations of love exchanged. Someone makes a new best friend with a stranger.</div><span class="mdanger">⚠ RISK: EXCESSIVE FEELINGS</span></div></div>
+    <div class="mstep reveal"><div class="mdot">🍟</div><div class="mcard" style="--r:-1deg"><div class="mtime">PHASE 5 — LATE NIGHT OPS</div><div class="mtitle">EMERGENCY FRIES ACQUISITION</div><div class="mdesc">Mission shifts to food procurement. Unanimous consensus on fries. Uber called. Someone dramatically declares this "the best night of their life" in the McDonald's parking lot and means it.</div><span class="mdanger">🔴 CRITICAL: FRIES NOT OPTIONAL</span></div></div>
+    <div class="mstep reveal"><div class="mdot">🌅</div><div class="mcard" style="--r:0.4deg"><div class="mtime">PHASE FINAL — SURVIVAL MODE</div><div class="mtitle">MISSION COMPLETE: CHAOS ACHIEVED</div><div class="mdesc">Agents retire. Group chat already flooded with 200+ messages and blurry photos. The bride pronounced "absolutely iconic" by all witnesses. Marriage imminent. We did it.</div><span class="mdanger" style="background:var(--seafoam);color:var(--ink)">✅ MISSION ACCOMPLISHED</span></div></div>
+  </div>
+</section>
+
+<div class="ripped from-paper" style="background:var(--deep-teal)"></div>
+
+<!-- ===== BRIDE LORE ===== -->
+<section id="lore" class="halftone">
+  <span class="float-sticker" style="top:3%;right:3%;--r:18deg;animation-duration:5s">🦋</span>
+  <span class="float-sticker" style="top:55%;left:0.5%;--r:-14deg;animation-duration:6.5s;animation-delay:1.5s">💎</span>
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="font-family:'Oswald',sans-serif;font-size:0.78rem;letter-spacing:4px;color:var(--coral);text-align:center;margin-bottom:9px">— DECLASSIFIED ARCHIVES —</div>
+    <span class="lore-hl reveal">The Bride Lore Archive</span>
+    <div class="sec-sub reveal">Verified Historical Evidence of Iconicism</div>
+    <div class="lore-grid">
+      <div class="lcard reveal" style="--r:-2deg"><div class="lnum">01</div><div class="ltitle">The Origin Story</div><div class="ltext">Was born already knowing how to make an entrance. Witnesses report she exited the womb with better style than everyone present. No one has been able to top her since.</div><span class="ltag">VERIFIED: TRUE</span></div>
+      <div class="lcard reveal" style="--r:1.5deg"><div class="lnum">02</div><div class="ltitle">The Infamous Karaoke Incident</div><div class="ltext">2019. A Tuesday. She sang "Total Eclipse of the Heart" so intensely that the bartender cried. The venue still has her photo on the Wall of Fame.</div><span class="ltag">SOURCE: MULTIPLE WITNESSES</span></div>
+      <div class="lcard reveal" style="--r:-1deg"><div class="lnum">03</div><div class="ltitle">The Outfit Era</div><div class="ltext">Between 2021-2023, she wore nothing but absolute LOOKS. Scientists attempted to study the phenomenon. They quit their careers to become stylists instead.</div><span class="ltag">CLASSIFIED EVIDENCE</span></div>
+      <div class="lcard reveal" style="--r:2deg"><div class="lnum">04</div><div class="ltitle">Dance Floor Supremacy</div><div class="ltext">It is physically impossible to be on a dance floor and not end up dancing next to her. This is not magic. It is pure gravitational charisma.</div><span class="ltag">PEER REVIEWED</span></div>
+      <div class="lcard reveal" style="--r:-1.5deg"><div class="lnum">05</div><div class="ltitle">The Crying Record</div><div class="ltext">Happy crying at: weddings (not hers, yet), graduation, a particularly good pizza, a good song at 2am, every reality TV finale.</div><span class="ltag">EMOTIONAL ICON</span></div>
+      <div class="lcard reveal" style="--r:0.8deg"><div class="lnum">06</div><div class="ltitle">The Proposal Situation</div><div class="ltext">When he proposed, she somehow looked MORE beautiful than usual despite being completely shocked. The ring was photographed 47 times. She screamed. Correct response.</div><span class="ltag">BREAKING NEWS: CONFIRMED</span></div>
+      <div class="lcard reveal" style="--r:-2.5deg"><div class="lnum">07</div><div class="ltitle">Surviving Her 20s</div><div class="ltext">Technically survived: multiple moves, career pivots, questionable fashion phases, a period of chaos that shall not be named, and emerged an absolute diamond.</div><span class="ltag">SURVIVOR STATUS: CONFIRMED</span></div>
+      <div class="lcard reveal" style="--r:1.2deg"><div class="lnum">08</div><div class="ltitle">The Friendship Files</div><div class="ltext">Has assembled the most chaotically loyal, glamorous, unhinged (in the best way) group of women in Bikini Bottom. This squad is a FORCE OF NATURE.</div><span class="ltag">GANG ASSEMBLED</span></div>
+    </div>
+    <div class="crimerec reveal">
+      <div class="crec-hdr">
+        <div class="crec-title">BIKINI BOTTOM BUREAU OF INVESTIGATION</div>
+        <div style="font-family:'Special Elite',cursive;font-size:0.85rem;letter-spacing:3px;margin-top:4px">OFFICIAL CRIMINAL RECORD</div>
+        <div class="crec-num">FILE NO. BB-HEN-2024-CLASSIFIED</div>
+      </div>
+      <div class="crec-grid">
+        <span class="crec-lbl">NAME:</span><span class="crec-val">THE BRIDE — IDENTITY PROTECTED</span>
+        <span class="crec-lbl">STATUS:</span><span class="crec-val">Engaged. Dangerous. Iconic. Handle With Care.</span>
+        <span class="crec-lbl">KNOWN ASSOCIATES:</span><span class="crec-val">The Mermaid Squad (see: Best Friends Forever)</span>
+        <span class="crec-lbl">LAST SEEN:</span><span class="crec-val">Planning the night of the century</span>
+        <span class="crec-lbl">THREAT LEVEL:</span><span class="crec-val">MAXIMUM FUN</span>
+      </div>
+      <div class="crec-charges">
+        <div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:0.82rem;letter-spacing:2px;margin-bottom:11px;border-bottom:1px solid var(--ink);padding-bottom:4px">LIST OF CHARGES:</div>
+        <div class="charge"><span class="ccode">ICNC-001</span><span class="cdesc">Excessive iconicism in a public space (repeated offense)</span></div>
+        <div class="charge"><span class="ccode">GBE-042</span><span class="cdesc">Endangering fun levels beyond authorized capacity</span></div>
+        <div class="charge"><span class="ccode">GRL-007</span><span class="cdesc">Girlbossery in the first degree — no remorse shown</span></div>
+        <div class="charge"><span class="ccode">OTF-069</span><span class="cdesc">Unlawful domination of every dance floor entered since 2016</span></div>
+        <div class="charge"><span class="ccode">MRY-023</span><span class="cdesc">Getting engaged while we were still processing her outfit choices</span></div>
+        <div class="charge"><span class="ccode">BFF-420</span><span class="cdesc">Building a squad so powerful it constitutes a public spectacle</span></div>
+      </div>
+      <div class="rec-stamp">APPROVED</div>
+    </div>
+  </div>
+</section>
+
+<div class="ripped from-paper flip" style="background:var(--deep-teal)"></div>
+
+<!-- ===== RSVP ===== -->
+<section id="rsvp">
+  <span class="float-sticker" style="top:10%;left:3%;--r:12deg;animation-duration:5.5s">🐚</span>
+  <span class="float-sticker" style="top:45%;right:2%;--r:-10deg;animation-duration:6.5s;animation-delay:2s">🌺</span>
+  <div style="text-align:center;margin-bottom:28px">
+    <div style="font-family:'Oswald',sans-serif;font-size:0.78rem;letter-spacing:4px;color:var(--turquoise);text-transform:uppercase">— INITIATE PARTY SEQUENCE —</div>
+  </div>
+  <div class="rsvp-wrap reveal">
+    <div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap">
+      <div style="background:var(--coral);color:white;font-family:'Oswald',sans-serif;font-weight:700;font-size:0.78rem;padding:4px 18px;letter-spacing:3px;border:3px solid var(--ink)">CLASSIFIED RESPONSE FORM</div>
+    </div>
+    <div class="rsvp-tape" style="top:-7px;left:18px;width:75px"></div>
+    <div class="rsvp-tape" style="top:-7px;right:18px;width:75px;background:rgba(255,105,180,0.6)"></div>
+    <div class="rsvp-hl">JOIN THE MISSION</div>
+    <div class="rsvp-sub">Submit your intelligence report below, Agent 💅</div>
+    <form id="rsvpform" onsubmit="handleRSVP(event)">
+      <div class="frow">
+        <div class="fg"><label class="fl">🐠 Agent Name</label><input type="text" class="fi" placeholder="Your name, bestie..." required></div>
+        <div class="fg"><label class="fl">📱 Contact Frequency</label><input type="text" class="fi" placeholder="Phone or Insta..."></div>
+      </div>
+      <div class="fg"><label class="fl">🥂 Will You Survive the Night?</label>
+        <select class="fs" required><option value="">Select survival strategy...</option><option>Yes — I am BUILT for this</option><option>Probably — I've survived worse</option><option>Unknown — sending thoughts and prayers</option><option>Not prepared at all. 10/10 coming anyway.</option></select>
+      </div>
+      <div class="frow">
+        <div class="fg"><label class="fl">🍹 Drink of Choice</label>
+          <select class="fs"><option value="">Pick your poison...</option><option>Tequila Sunrise (themed)</option><option>Dirty Martini (classy chaos)</option><option>Anything pink and fizzy</option><option>Whatever's in the pitcher</option><option>Water (designated driver 💖)</option></select>
+        </div>
+        <div class="fg"><label class="fl">💃 Mermaid Status</label>
+          <select class="fs"><option value="">Your mermaid rank...</option><option>Full Ariel (hair and all)</option><option>Siren Level Threat</option><option>Still evolving</option><option>Freshwater fish (trying)</option></select>
+        </div>
+      </div>
+      <div class="fg"><label class="fl">🎤 Karaoke Confidence</label>
+        <select class="fs"><option value="">Be honest...</option><option>I carry the whole squad</option><option>I'll do backup vocals</option><option>I need 3 drinks first</option><option>I will be in the bathroom during karaoke</option><option>I AM the karaoke</option></select>
+      </div>
+      <div class="fg"><label class="fl">💌 Message for the Bride</label><input type="text" class="fi" placeholder="Love note, threat, motivational speech..."></div>
+      <div class="fg"><label class="fl">🚨 Are You Prepared for Chaos?</label>
+        <select class="fs" required><option value="">Select readiness level...</option><option>Born ready. Let's GOOO.</option><option>Moderately prepared, high enthusiasm</option><option>Barely prepared, maximum commitment</option><option>Not prepared at all. 10/10 coming anyway.</option></select>
+      </div>
+      <button type="submit" class="rsvp-btn">🐠 I'M READY BESTIE — JOIN THE CHAOS 🐠</button>
+    </form>
+  </div>
+</section>
+
+<!-- SUCCESS -->
+<div id="success">
+  <div id="confetti-cont"></div>
+  <div class="suc-msg">WELCOME TO<br>THE MISSION 🐠</div>
+  <div class="suc-sub">You're officially a Bikini Bottom Bachelorette Agent<br>💅 Prepare for the night of your LIFE 💅</div>
+  <button class="close-suc" onclick="closeSuc()">🎉 LET'S GET THIS PARTY STARTED 🎉</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-title">The Bikini Bottom Bachelorette Bugle</div>
+  <div class="foot-txt">
+    Est. Under the Sea · Published from the Bottom of the Ocean · All Rights Reserved<br>
+    "We Print What The Goo Lagoon Can't Handle"<br>
+    No fish were harmed in the making of this invitation · Strictly Girls Only · Boys Not Welcome<br>
+    This document is classified. If found, please return to the nearest mermaid.
+  </div>
+  <div class="foot-h">🐚 💅 🌊 💎 🐠 👑 🌺</div>
+</footer>
+
+</div><!-- end #main -->
+
+<script>
+/* =====================================================================
+   AUDIO ENGINE — Web Audio API synthesized tropical music
+===================================================================== */
+var AudioCtx = window.AudioContext || window.webkitAudioContext;
+var actx = null, masterGain = null;
+var isPlaying = false, isMuted = false, curVol = 0.5;
+var loopTimer = null;
+
+function initAudio() {
+  if (actx) return;
+  actx = new AudioCtx();
+  masterGain = actx.createGain();
+  masterGain.gain.value = curVol * 0.55;
+  masterGain.connect(actx.destination);
+}
+
+function playNote(freq, dur, st, type, vol) {
+  if (!actx || isMuted) return;
+  type = type || 'triangle'; vol = vol || 0.12;
+  var o = actx.createOscillator();
+  var g = actx.createGain();
+  var f = actx.createBiquadFilter();
+  f.type = 'lowpass'; f.frequency.value = freq * 3;
+  o.type = type;
+  o.frequency.setValueAtTime(freq, st);
+  g.gain.setValueAtTime(0, st);
+  g.gain.linearRampToValueAtTime(vol, st + 0.015);
+  g.gain.exponentialRampToValueAtTime(vol * 0.35, st + dur * 0.45);
+  g.gain.exponentialRampToValueAtTime(0.0001, st + dur);
+  o.connect(f); f.connect(g); g.connect(masterGain);
+  o.start(st); o.stop(st + dur + 0.02);
+}
+
+function playPerc(freq, dur, st, vol) {
+  if (!actx || isMuted) return;
+  vol = vol || 0.09;
+  var o = actx.createOscillator();
+  var g = actx.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(freq, st);
+  o.frequency.exponentialRampToValueAtTime(freq * 0.28, st + dur);
+  g.gain.setValueAtTime(vol, st);
+  g.gain.exponentialRampToValueAtTime(0.0001, st + dur);
+  o.connect(g); g.connect(masterGain);
+  o.start(st); o.stop(st + dur + 0.02);
+}
+
+function playBubble(vol) {
+  if (!actx || isMuted) return;
+  vol = vol || 0.04;
+  var freq = 600 + Math.random() * 500;
+  playNote(freq, 0.14, actx.currentTime, 'sine', vol);
+}
+
+function playPartyHorn() {
+  if (!actx || isMuted) return;
+  var t = actx.currentTime;
+  var notes = [523,659,784,1047,1319,1568];
+  notes.forEach(function(f, i) { playNote(f, 0.28, t + i * 0.1, 'sawtooth', 0.1); });
+  for (var i = 0; i < 7; i++) {
+    (function(ii){ setTimeout(function(){ playBubble(0.07); }, ii * 75); })(i);
+  }
+}
+
+function playMissionSting() {
+  if (!actx || isMuted) return;
+  var t = actx.currentTime;
+  [261, 329, 392, 523, 659].forEach(function(f, i) {
+    playNote(f, 0.45 - i * 0.04, t + i * 0.11, 'triangle', 0.13);
+  });
+}
+
+// Hawaiian ukulele loop
+function scheduleLoop(startTime) {
+  if (!actx || !isPlaying) return;
+  var t = startTime;
+  var bpm = 0.21; // seconds per beat
+
+  // Melody (ukulele pentatonic feel)
+  var melody = [
+    [523,0],[659,1],[784,2],[659,3],
+    [523,4],[440,5],[523,6],[392,7],
+    [349,8],[440,9],[523,10],[440,11],
+    [392,12],[330,13],[349,14],[392,15],
+    [523,16],[659,17],[784,18],[880,19],
+    [784,20],[659,21],[784,22],[659,23],
+    [523,24],[440,25],[392,26],[330,27],
+    [349,28],[392,29],[440,30],[523,31]
+  ];
+
+  // Chord arpeggios
+  var chords = [
+    [[262,330,392],0],[[262,330,392],2],
+    [[220,277,330],4],[[220,277,330],6],
+    [[175,220,262],8],[[175,220,262],10],
+    [[196,247,294],12],[[196,247,294],14],
+    [[262,330,392],16],[[262,330,392],18],
+    [[220,277,330],20],[[220,277,330],22],
+    [[175,220,262],24],[[175,220,262],26],
+    [[196,247,294],28],[[196,247,294],30]
+  ];
+
+  // Bass notes
+  var bass = [[131,0],[131,8],[110,16],[98,24]];
+
+  melody.forEach(function(m) {
+    playNote(m[0], bpm * 1.7, t + m[1] * bpm, 'triangle', 0.07);
+  });
+
+  chords.forEach(function(c) {
+    c[0].forEach(function(f, i) {
+      playNote(f, bpm * 2.8, t + c[1] * bpm + i * 0.028, 'triangle', 0.045);
+    });
+  });
+
+  bass.forEach(function(b) {
+    playNote(b[0], bpm * 7, t + b[1] * bpm, 'sine', 0.09);
+  });
+
+  // Bongo pattern
+  for (var i = 0; i < 8; i++) {
+    playPerc(120, 0.14, t + i * bpm * 4, 0.08);
+    playPerc(180, 0.07, t + i * bpm * 4 + bpm * 2, 0.05);
+    playPerc(75, 0.18, t + i * bpm * 4 + bpm * 2.5, 0.06);
+  }
+
+  // Subtle bubble accents
+  for (var j = 0; j < 6; j++) {
+    (function(jj) {
+      var delay = (t + jj * bpm * 5 - actx.currentTime) * 1000;
+      if (delay > 0) setTimeout(function(){ if(isPlaying && !isMuted) playBubble(0.025); }, delay);
+    })(j);
+  }
+
+  var loopDur = 32 * bpm;
+  loopTimer = setTimeout(function() {
+    if (isPlaying) scheduleLoop(actx.currentTime + 0.05);
+  }, (loopDur - 0.15) * 1000);
+}
+
+function startMusic() {
+  if (isPlaying) return;
+  initAudio();
+  if (actx.state === 'suspended') actx.resume();
+  isPlaying = true;
+  document.getElementById('playbtn').textContent = '⏸';
+  scheduleLoop(actx.currentTime + 0.08);
+  setEqRunning(true);
+}
+
+function stopMusic() {
+  isPlaying = false;
+  if (loopTimer) clearTimeout(loopTimer);
+  document.getElementById('playbtn').textContent = '▶';
+  setEqRunning(false);
+}
+
+function togglePlay() { if (isPlaying) stopMusic(); else startMusic(); }
+
+function toggleMute() {
+  isMuted = !isMuted;
+  if (masterGain) masterGain.gain.setTargetAtTime(isMuted ? 0 : curVol * 0.55, actx.currentTime, 0.06);
+  document.getElementById('mutebtn').textContent = isMuted ? 'UNMUTE' : 'MUTE';
+}
+
+function setVol(v) {
+  curVol = parseFloat(v);
+  if (masterGain) masterGain.gain.setTargetAtTime(isMuted ? 0 : curVol * 0.55, actx.currentTime, 0.06);
+}
+
+/* =====================================================================
+   EQUALIZER
+===================================================================== */
+function buildEQ() {
+  var eq = document.getElementById('eq');
+  var hs = [11,18,8,22,14,20,9,24,16,12,21,8];
+  hs.forEach(function(h, i) {
+    var b = document.createElement('div');
+    b.className = 'eqb';
+    b.style.cssText = '--h:' + h + 'px;animation-duration:' + (0.38 + i * 0.09) + 's;animation-delay:' + (i * 0.045) + 's';
+    eq.appendChild(b);
+  });
+}
+
+function setEqRunning(running) {
+  document.querySelectorAll('.eqb').forEach(function(b) {
+    b.style.animationPlayState = running ? 'running' : 'paused';
+    if (!running) b.style.height = '4px';
+  });
+}
+
+/* =====================================================================
+   MUSIC NOTES
+===================================================================== */
+function buildMusicNotes() {
+  var c = document.getElementById('mnotes');
+  ['♪','♫','♩','🎵','🎶'].forEach(function(n, i) {
+    var el = document.createElement('div');
+    el.className = 'mnote';
+    el.textContent = n;
+    el.style.cssText = 'left:' + (10 + i * 20) + '%;animation-delay:' + (i * 0.55) + 's;animation-duration:' + (2 + i * 0.28) + 's';
+    c.appendChild(el);
+  });
+}
+
+/* =====================================================================
+   ENTRY
+===================================================================== */
+function enterSite() {
+  initAudio();
+  var ov = document.getElementById('entry');
+  ov.style.opacity = '0';
+  ov.style.transform = 'scale(1.08)';
+  setTimeout(function() {
+    ov.style.display = 'none';
+    document.getElementById('main').style.display = 'block';
+    document.getElementById('player').style.display = 'block';
+    document.body.style.overflow = '';
+    startMusic();
+    setTimeout(checkReveal, 80);
+    attachHoverSounds();
+  }, 1000);
+}
+
+document.getElementById('enterbtn').addEventListener('click', enterSite);
+
+/* =====================================================================
+   LOADER
+===================================================================== */
+window.addEventListener('load', function() {
+  buildEQ();
+  buildMusicNotes();
+  buildBubbles();
+  buildLoaderBubbles();
+  buildEntryParticles();
+  document.body.style.overflow = 'hidden';
+  setTimeout(function() {
+    var loader = document.getElementById('loader');
+    loader.style.opacity = '0';
+    setTimeout(function() { loader.style.display = 'none'; }, 820);
+  }, 2800);
+  startFish();
+});
+
+/* =====================================================================
+   BUBBLES
+===================================================================== */
+function buildBubbles() {
+  var l = document.getElementById('bublayer');
+  for (var i = 0; i < 22; i++) {
+    var b = document.createElement('div');
+    b.className = 'bub';
+    var s = 8 + Math.random() * 28;
+    b.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + (Math.random() * 100) + '%;bottom:' + (-s) + 'px;animation-duration:' + (7 + Math.random() * 13) + 's;animation-delay:' + (Math.random() * 9) + 's';
+    l.appendChild(b);
+  }
+}
+
+function buildLoaderBubbles() {
+  var c = document.getElementById('lbubwrap');
+  for (var i = 0; i < 18; i++) {
+    var b = document.createElement('div');
+    b.className = 'lbub';
+    var s = 10 + Math.random() * 38;
+    b.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + (Math.random() * 100) + '%;animation-duration:' + (5 + Math.random() * 9) + 's;animation-delay:' + (Math.random() * 4) + 's';
+    c.appendChild(b);
+  }
+}
+
+function buildEntryParticles() {
+  var c = document.getElementById('eparticles');
+  var emojis = ['🐚','⭐','🌊','💎','🦀','🐟','🌺','🎀','💅','🐠'];
+  for (var i = 0; i < 10; i++) {
+    var p = document.createElement('div');
+    p.className = 'eparticle';
+    p.textContent = emojis[i % emojis.length];
+    p.style.cssText = 'left:' + (5 + i * 9.5) + '%;animation-duration:' + (5 + Math.random() * 4) + 's;animation-delay:' + (Math.random() * 3) + 's';
+    c.appendChild(p);
+  }
+}
+
+/* =====================================================================
+   FISH
+===================================================================== */
+function startFish() {
+  var fishList = ['🐠','🐟','🦈','🐡','🦑','🦀','🐙','🦞'];
+  function spawnFish() {
+    var main = document.getElementById('main');
+    if (!main || main.style.display === 'none') {
+      setTimeout(spawnFish, 7000); return;
+    }
+    var f = document.createElement('div');
+    f.className = 'fish-swim';
+    f.textContent = fishList[Math.floor(Math.random() * fishList.length)];
+    var dur = 9 + Math.random() * 11;
+    f.style.cssText = 'top:' + (8 + Math.random() * 82) + 'vh;animation-duration:' + dur + 's;font-size:' + (1.5 + Math.random() * 1.8) + 'rem';
+    document.getElementById('fishlayer').appendChild(f);
+    setTimeout(function() { if (f.parentNode) f.parentNode.removeChild(f); }, (dur + 0.5) * 1000);
+    setTimeout(spawnFish, 5000 + Math.random() * 9000);
+  }
+  setTimeout(spawnFish, 6000);
+}
+
+/* =====================================================================
+   SCROLL REVEAL
+===================================================================== */
+function checkReveal() {
+  document.querySelectorAll('.reveal').forEach(function(el) {
+    var r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.93) el.classList.add('seen');
+  });
+}
+window.addEventListener('scroll', checkReveal, { passive: true });
+
+/* =====================================================================
+   HOVER SOUNDS — attached after main is shown
+===================================================================== */
+function attachHoverSounds() {
+  var sel = '.cta-btn,.rsvp-btn,.fbi-card,.lcard,.mcard,.stickybox,.wanted,.polaroid';
+  document.querySelectorAll(sel).forEach(function(el) {
+    el.addEventListener('mouseenter', function() { playBubble(0.035); });
+  });
+}
+
+/* =====================================================================
+   SECTION AUDIO ACCENTS via IntersectionObserver
+===================================================================== */
+function setupSectionObserver() {
+  if (!window.IntersectionObserver) return;
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting && actx && isPlaying) {
+        if (e.target.id === 'rsvp') {
+          setTimeout(function() {
+            playNote(784, 0.28, actx.currentTime, 'triangle', 0.09);
+            playNote(1047, 0.28, actx.currentTime + 0.18, 'triangle', 0.09);
+          }, 250);
+        }
+      }
+    });
+  }, { threshold: 0.25 });
+  ['details','timeline','lore','rsvp'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) obs.observe(el);
+  });
+}
+setTimeout(setupSectionObserver, 3500);
+
+/* =====================================================================
+   RSVP
+===================================================================== */
+function handleRSVP(e) {
+  e.preventDefault();
+  initAudio();
+  playMissionSting();
+  setTimeout(playPartyHorn, 380);
+  var ss = document.getElementById('success');
+  ss.style.display = 'flex';
+  launchConfetti();
+  for (var i = 0; i < 10; i++) {
+    (function(ii) { setTimeout(function() { playBubble(0.06); }, ii * 90); })(i);
+  }
+}
+
+function closeSuc() {
+  document.getElementById('success').style.display = 'none';
+}
+
+function launchConfetti() {
+  var cont = document.getElementById('confetti-cont');
+  cont.innerHTML = '';
+  var colors = ['#FFD700','#FF69B4','#FF1493','#40E0D0','#FF6B6B','#93E9BE','#87CEEB','#FFA500'];
+  for (var i = 0; i < 80; i++) {
+    var c = document.createElement('div');
+    c.className = 'confetti-p';
+    var w = 6 + Math.random() * 9;
+    c.style.cssText = 'left:' + (Math.random() * 100) + 'vw;background:' + colors[Math.floor(Math.random() * colors.length)] + ';animation-duration:' + (2 + Math.random() * 2) + 's;animation-delay:' + (Math.random() * 0.4) + 's;width:' + w + 'px;height:' + w + 'px;border-radius:' + (Math.random() > 0.5 ? '50%' : '2px');
+    cont.appendChild(c);
+  }
+}
+</script>
+</body>
+</html>
